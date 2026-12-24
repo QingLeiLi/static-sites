@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FeiKeep 隐私政策</title>
+  <meta name="description" content="FeiKeep Chrome 扩展处理、同步和保留用户数据的方式。">
+  <style>
+    :root {
+      color-scheme: light;
+      font: 16px/1.75 system-ui, "PingFang SC", sans-serif;
+      color: #182843;
+      background: #f4f7fc;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { width: min(760px, calc(100% - 32px)); margin: 56px auto; }
+    header, article { background: #fff; border: 1px solid #dbe4f2; padding: clamp(22px, 5vw, 42px); }
+    header { border-radius: 18px 18px 0 0; border-block-start: 4px solid #345ce2; }
+    article { border-block-start: 0; border-radius: 0 0 18px 18px; }
+    h1 { font-size: clamp(30px, 6vw, 46px); line-height: 1.2; margin: 0 0 12px; }
+    h2 { font-size: 21px; line-height: 1.4; margin: 28px 0 8px; }
+    h2:first-child, p:first-child { margin-block-start: 0; }
+    p { margin: 0 0 12px; }
+    ul { padding-inline-start: 22px; margin: 0 0 12px; }
+    li + li { margin-block-start: 8px; }
+    time { color: #526582; }
+    a { color: #284fb5; text-underline-offset: 3px; }
+    a:focus-visible { outline: 2px solid #284fb5; outline-offset: 3px; }
+    @media (max-width: 540px) { main { margin-block: 20px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>FeiKeep 隐私政策</h1>
+      <time datetime="2026-12-17">更新于 2026 年 12 月 17 日</time>
+    </header>
+    <article>
+      <h2>适用范围</h2>
+      <p>本政策适用于 FeiKeep Chrome 扩展，以及它与用户自行部署的 FeiKeep NAS 服务之间的数据同步。FeiKeep 是适用于飞牛 fnOS 的独立项目。</p>
+
+      <h2>处理的数据及用途</h2>
+      <ul>
+        <li><strong>网页归档。</strong>打开弹层时，扩展读取当前标签页的标题和网址以显示保存对象。点击保存时，扩展生成 MHTML 快照，并保存网页标题、网址、可提取的正文、归档时间、文件哈希和你填写的标签或备注。登录后的网页快照可能包含该页面向你展示的内容。</li>
+        <li><strong>Git 备份。</strong>扩展保存你选定的仓库地址和本地任务状态。提交到 NAS 后，NAS 将仓库信息发送给你配置的 GiteaMirror，由该服务执行备份。</li>
+        <li><strong>NAS 连接。</strong>扩展在本机保存你填写的 NAS HTTPS 地址，连接时使用 Chrome 现有的 NAS 网页会话。访问 FN Connect 时，扩展会在配置的 NAS 域名设置用于选路的 Cookie。飞牛账号密码由飞牛登录页面处理，GiteaMirror API Token 由 NAS 服务保管。</li>
+      </ul>
+
+      <h2>传输及接收方</h2>
+      <p>归档和备份任务先进入本机队列。配置 NAS 后，扩展会在你点击同步时或后台定时尝试通过 HTTPS 发往该 NAS。使用 FN Connect 时，连接由飞牛的网关服务处理。Git 备份还会使用你在 NAS 上配置的 GiteaMirror 及其来源和目标服务。</p>
+      <p>FeiKeep 没有由项目开发者运营的数据接收服务。扩展不包含广告或分析 SDK，项目不会出售归档或浏览数据。</p>
+
+      <h2>保留与删除</h2>
+      <p>待同步任务存在浏览器的本地 IndexedDB，可在任务管理中删除。NAS 确认归档入库后，扩展清理本机快照和任务；GiteaMirror 确认接收后，扩展清理本机 Git 任务。失败或未确认的任务保留供重试。同步后的网页归档可在 NAS 资料库中删除，Git 镜像由你在 GiteaMirror 和目标 Git 服务中管理。</p>
+
+      <h2>联系</h2>
+      <p>隐私相关问题可通过项目仓库反馈。请省略私人网址、快照正文、Token 和会话凭据。<a href="https://github.com/QingLeiLi/feikeep">FeiKeep 项目仓库</a></p>
+      <p>FeiKeep 对从 Google API 接收的信息的使用遵守 Chrome Web Store 用户数据政策，包括 Limited Use 要求。<a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use">Chrome Web Store Limited Use 政策</a></p>
+    </article>
+  </main>
+</body>
+</html>
